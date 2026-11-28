@@ -220,6 +220,18 @@
       "caption": "It's not you. It's your brain. Is this you every morning? 👇 #wakeup #snooze #relatable #morningroutine #buildinpublic",
       "song": "original sound",
       "artist": "aetherial.luminaire"
+    },
+    {
+      "day": 9,
+      "label": "Hook test 2",
+      "posted": false,
+      "kind": "video",
+      "thumb": "img/h2.jpg",
+      "video": "v/h2.mp4",
+      "file": "dl/rise-wake-hook-test-2.mp4",
+      "caption": "Be honest, you hit snooze this morning. I'm building an alarm you physically can't ignore. Guess how it works? Comment your best guess 👇 #wakeup #snooze #doomscrolling #relatable #buildinpublic",
+      "song": "original sound",
+      "artist": "aetherial.luminaire"
     }
   ]
 }

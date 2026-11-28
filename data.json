@@ -212,7 +212,7 @@
     {
       "day": 8,
       "label": "Hook test 1",
-      "posted": false,
+      "posted": true,
       "kind": "video",
       "thumb": "img/h1.jpg",
       "video": "v/h1.mp4",

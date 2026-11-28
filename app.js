@@ -3,6 +3,7 @@ let cur = null;
 let feedEl = null;
 let viewer, stage, feed, grid, io, wheelLock = false, copyT = 0;
 let soundOn = true;
+let holdDay = null;
 
 const ICONS = {
   close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
@@ -81,19 +82,36 @@ function playAudio(post) {
   const a = post && post._audio;
   if (!a || !a.src) return;
   const p = post._post;
-  const go = function () {
-    seekAudio(a, p);
-    a.muted = !soundOn;
-    const r = a.play();
-    if (r && r.catch) r.catch(function () {
-      a.muted = true;
-      soundOn = false;
-      syncMuteUI();
-      a.play().catch(function () {});
-    });
+  const off = audioOffset(p);
+  a.muted = !soundOn;
+  const cue = function () {
+    if (off > 0) {
+      try { a.currentTime = off; } catch (err) {}
+    }
+    if (a._vol != null) {
+      a.volume = a._vol;
+      a._vol = null;
+    }
   };
-  if (a.readyState >= 1) go();
-  else a.addEventListener("loadedmetadata", go, { once: true });
+  if (a.readyState >= 1) cue();
+  else {
+    if (off > 0 && a._vol == null) {
+      a._vol = a.volume || 1;
+      a.volume = 0;
+    }
+    a.addEventListener("loadedmetadata", cue, { once: true });
+  }
+  const r = a.play();
+  if (r && r.catch) r.catch(function () {
+    a.muted = true;
+    soundOn = false;
+    if (a._vol != null) {
+      a.volume = a._vol;
+      a._vol = null;
+    }
+    syncMuteUI();
+    a.play().catch(function () {});
+  });
 }
 
 function stopAudio(post) {
@@ -263,7 +281,7 @@ function buildPost(p) {
   }
   if (p.previewUrl) {
     const aud = document.createElement("audio");
-    aud.preload = "auto";
+    aud.preload = "metadata";
     aud.src = p.previewUrl;
     aud.setAttribute("playsinline", "");
     if (!(audioOffset(p) > 0)) aud.loop = true;
@@ -416,8 +434,11 @@ function openPost(day, push) {
     if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
     requestAnimationFrame(function () { feed.style.scrollBehavior = ""; });
   };
+  holdDay = day;
   jump();
   requestAnimationFrame(jump);
+  if (el) playAudio(el);
+  setTimeout(function () { if (holdDay === day) holdDay = null; }, 600);
 }
 
 function showFromHash() {
@@ -468,11 +489,7 @@ function init(data) {
       badge.textContent = "Posted";
       b.appendChild(badge);
     }
-    b.addEventListener("click", function () {
-      openPost(p.day, true);
-      const el = feed.querySelector('[data-day="' + p.day + '"]');
-      if (el) playAudio(el);
-    });
+    b.addEventListener("click", function () { openPost(p.day, true); });
     grid.appendChild(b);
   });
 
@@ -487,7 +504,7 @@ function init(data) {
       }
       if (post._audio) {
         if (on) playAudio(post);
-        else stopAudio(post);
+        else if (holdDay !== post._post.day) stopAudio(post);
       }
       if (on) setCurrent(post);
     });

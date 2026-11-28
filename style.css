@@ -59,3 +59,6 @@ body{min-height:100dvh}
 .ib.ok .i-copy,.ib .i-ok{display:none}
 .ib.ok .i-ok,.ib .i-copy{display:block}
 body.locked{overflow:hidden;height:100dvh}
+.disc{pointer-events:auto;border:0;padding:0;cursor:pointer;appearance:none;-webkit-appearance:none;color:inherit}
+.disc.muted{animation-play-state:paused;opacity:.72}
+.disc.muted:before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:2px;margin-left:-1px;background:#fff;border-radius:1px;transform:rotate(-32deg);box-shadow:0 0 0 1px rgba(0,0,0,.45);z-index:1}

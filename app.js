@@ -2,6 +2,7 @@ let POSTS = [];
 let cur = null;
 let feedEl = null;
 let viewer, stage, feed, grid, io, wheelLock = false, copyT = 0;
+let soundOn = true;
 
 const ICONS = {
   close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
@@ -59,12 +60,71 @@ function setSlide(post, n, animate) {
 }
 
 function playVid(v) {
+  v.muted = true;
   const r = v.play();
-  if (r && r.catch) r.catch(function () { v.muted = true; v.play(); });
+  if (r && r.catch) r.catch(function () {});
+}
+
+function audioOffset(p) {
+  const o = Number(p && p.startOffset);
+  return isFinite(o) && o > 0 ? o : 0;
+}
+
+function seekAudio(a, p) {
+  const off = audioOffset(p);
+  try {
+    if (a.readyState >= 1) a.currentTime = off;
+  } catch (err) {}
+}
+
+function playAudio(post) {
+  const a = post && post._audio;
+  if (!a || !a.src) return;
+  const p = post._post;
+  const go = function () {
+    seekAudio(a, p);
+    a.muted = !soundOn;
+    const r = a.play();
+    if (r && r.catch) r.catch(function () {
+      a.muted = true;
+      soundOn = false;
+      syncMuteUI();
+      a.play().catch(function () {});
+    });
+  };
+  if (a.readyState >= 1) go();
+  else a.addEventListener("loadedmetadata", go, { once: true });
+}
+
+function stopAudio(post) {
+  const a = post && post._audio;
+  if (!a) return;
+  a.pause();
+  seekAudio(a, post._post);
 }
 
 function pauseAll() {
+  if (!feed) return;
   feed.querySelectorAll("video").forEach(function (v) { v.pause(); });
+  feed.querySelectorAll(".post").forEach(function (post) { stopAudio(post); });
+}
+
+function syncMuteUI() {
+  if (!feed) return;
+  feed.querySelectorAll(".disc").forEach(function (d) {
+    d.classList.toggle("muted", !soundOn);
+    d.setAttribute("aria-label", soundOn ? "Mute sound" : "Unmute sound");
+  });
+  feed.querySelectorAll("audio").forEach(function (a) { a.muted = !soundOn; });
+}
+
+function toggleMute(e) {
+  if (e) e.stopPropagation();
+  soundOn = !soundOn;
+  syncMuteUI();
+  if (!soundOn || !feed) return;
+  const post = cur && feed.querySelector('[data-day="' + cur.day + '"]');
+  if (post) playAudio(post);
 }
 
 function closePost() {
@@ -144,7 +204,13 @@ function bindSwipe(post) {
     if (Math.abs(d.dx) < 8 && Math.abs(d.dy) < 8) {
       const v = post.querySelector("video");
       if (v) {
-        if (v.paused) playVid(v); else v.pause();
+        if (v.paused) {
+          playVid(v);
+          playAudio(post);
+        } else {
+          v.pause();
+          if (post._audio) post._audio.pause();
+        }
         return;
       }
       if (post._track) {
@@ -176,6 +242,9 @@ function buildPost(p) {
     vid.setAttribute("webkit-playsinline", "");
     vid.preload = "metadata";
     vid.loop = true;
+    vid.muted = true;
+    vid.defaultMuted = true;
+    vid.setAttribute("muted", "");
     media.appendChild(vid);
     post._vid = vid;
   } else {
@@ -191,6 +260,25 @@ function buildPost(p) {
     });
     media.appendChild(track);
     post._track = track;
+  }
+  if (p.previewUrl) {
+    const aud = document.createElement("audio");
+    aud.preload = "auto";
+    aud.src = p.previewUrl;
+    aud.setAttribute("playsinline", "");
+    if (!(audioOffset(p) > 0)) aud.loop = true;
+    aud.addEventListener("timeupdate", function () {
+      const off = audioOffset(p);
+      if (off > 0 && aud.duration && !aud.paused && aud.currentTime >= aud.duration - 0.15) {
+        aud.currentTime = off;
+      }
+    });
+    aud.addEventListener("ended", function () {
+      seekAudio(aud, p);
+      if (soundOn || !aud.muted) aud.play().catch(function () {});
+    });
+    post.appendChild(aud);
+    post._audio = aud;
   }
   post.appendChild(media);
 
@@ -220,7 +308,7 @@ function buildPost(p) {
       '<div class="ic">' + ICONS.comment + "<b>3</b></div>" +
       '<div class="ic">' + ICONS.bookmark + "<b>2</b></div>" +
       '<div class="ic">' + ICONS.share + "<b>1</b></div>" +
-      '<div class="disc"></div>' +
+      '<button type="button" class="disc" aria-label="Mute sound"></button>' +
     "</div>" +
     '<div class="meta">' +
       '<div class="user">@aetherial.luminaire</div>' +
@@ -233,8 +321,16 @@ function buildPost(p) {
     "</div>";
   fx.querySelector(".cap").textContent = p.caption;
   fx.querySelector(".fade").setAttribute("aria-hidden","true");
-  fx.querySelector(".rail").setAttribute("aria-hidden","true");
+  fx.querySelector(".av").setAttribute("aria-hidden","true");
+  fx.querySelectorAll(".ic").forEach(function (el) { el.setAttribute("aria-hidden","true"); });
   const songBtn = fx.querySelector(".song");
+  const disc = fx.querySelector(".disc");
+  if (!soundOn) {
+    disc.classList.add("muted");
+    disc.setAttribute("aria-label", "Unmute sound");
+  }
+  disc.addEventListener("click", toggleMute);
+  disc.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
   requestAnimationFrame(function () {
     const t = songBtn.querySelector(".mq-t");
     const mq = songBtn.querySelector(".mq");
@@ -372,7 +468,11 @@ function init(data) {
       badge.textContent = "Posted";
       b.appendChild(badge);
     }
-    b.addEventListener("click", function () { openPost(p.day, true); });
+    b.addEventListener("click", function () {
+      openPost(p.day, true);
+      const el = feed.querySelector('[data-day="' + p.day + '"]');
+      if (el) playAudio(el);
+    });
     grid.appendChild(b);
   });
 
@@ -384,6 +484,10 @@ function init(data) {
       if (v) {
         if (on) playVid(v);
         else v.pause();
+      }
+      if (post._audio) {
+        if (on) playAudio(post);
+        else stopAudio(post);
       }
       if (on) setCurrent(post);
     });
@@ -399,7 +503,17 @@ function init(data) {
     if (e.key === "ArrowLeft" && post) setSlide(post, post._idx - 1, true);
     if (e.key === " " && post && post._vid) {
       e.preventDefault();
-      if (post._vid.paused) playVid(post._vid); else post._vid.pause();
+      if (post._vid.paused) {
+        playVid(post._vid);
+        playAudio(post);
+      } else {
+        post._vid.pause();
+        if (post._audio) post._audio.pause();
+      }
+    }
+    if (e.key === "m" || e.key === "M") {
+      e.preventDefault();
+      toggleMute();
     }
   });
 

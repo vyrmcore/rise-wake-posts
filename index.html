@@ -2,103 +2,60 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#000000">
 <title>Rise Wake</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-<h1>Rise Wake</h1>
-<section>
-<article>
-<img src="img/d1.jpg" alt="Day 1" width="90" height="160" loading="lazy">
-<div class="b">
-<h2>Day 1</h2>
-<p class="h">Your alarm is putting you back to sleep. (posted)</p>
-<p class="c" id="c1">Day 1 of trying to fix waking up late. Your alarm is not waking you up. It is putting you back to sleep. I am building one that will not shut up until you walk 1,000 steps. Be honest: how many alarms do you set? Comment your number. #wakeup #morningroutine #alarmclock #buildinpublic #snooze</p>
-<div class="a">
-<button type="button" data-t="c1">Copy caption</button>
-<a class="d" href="dl/rise-wake-day1.mp4" download>Download .mp4 · 13 MB</a>
+<main id="grid" class="grid"></main>
+<div id="viewer" class="viewer" hidden>
+<div class="stage" id="stage">
+<div class="media" id="media"></div>
+<div class="dots" id="dots" hidden></div>
+<aside class="fx" aria-hidden="true">
+<div class="fade"></div>
+<div class="rail">
+<div class="av"><img src="img/avatar.jpg" alt=""><i class="plus"></i></div>
+<div class="ic">
+<svg viewBox="0 0 24 24"><path d="M12 21s-6.6-4.2-9.3-8.1C.8 10 1.7 6.4 4.6 5.1c1.9-.9 4.1-.2 5.4 1.5 1.3-1.7 3.5-2.4 5.4-1.5 2.9 1.3 3.8 4.9 1.9 7.8C18.6 16.8 12 21 12 21z"/></svg>
+<b>24</b>
+</div>
+<div class="ic">
+<svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8.8L4 21.5V17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
+<b>3</b>
+</div>
+<div class="ic">
+<svg viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-3.8L5 22V3a1 1 0 0 1 1-1z"/></svg>
+<b>2</b>
+</div>
+<div class="ic">
+<svg viewBox="0 0 24 24"><path d="M14 3.5v4C7.5 8 4.2 12.2 3 19c3.3-3.2 6.4-4.3 11-4.3V19l8-7.8L14 3.5z"/></svg>
+<b>1</b>
 </div>
 </div>
-</article>
-<article>
-<img src="img/d2.jpg" alt="Day 2" width="90" height="160" loading="lazy">
-<div class="b">
-<h2>Day 2</h2>
-<p class="h">I regret waking up late every single morning.</p>
-<p class="c" id="c2">Be honest. How much would you pay? 👇 #wakeup #snooze #relatable #morningroutine #buildinpublic</p>
-<div class="a">
-<button type="button" data-t="c2">Copy caption</button>
-<a class="d" href="dl/rise-wake-day2.zip" download>Download .zip · 25 MB</a>
+<div class="meta">
+<div class="user">@aetherial.luminaire</div>
+<div class="cap" id="fxCap"></div>
+</div>
+</aside>
+<div class="bar">
+<button type="button" class="ib" id="btnClose" aria-label="Close">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+</button>
+<span class="sp"></span>
+<button type="button" class="ib" id="btnCopy" aria-label="Copy caption">
+<svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="14" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2"/></svg>
+<svg class="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>
+</button>
+<a class="ib" id="btnDl" download aria-label="Download">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 12l6 6 6-6M4 20h16"/></svg>
+</a>
 </div>
 </div>
-</article>
-<article>
-<img src="img/d3.jpg" alt="Day 3" width="90" height="160" loading="lazy">
-<div class="b">
-<h2>Day 3</h2>
-<p class="h">If you wake up late every single morning, read this.</p>
-<p class="c" id="c3">Comment &#x27;ME&#x27; if you need this 😭 #wakeup #snooze #relatable #morningroutine #buildinpublic</p>
-<div class="a">
-<button type="button" data-t="c3">Copy caption</button>
-<a class="d" href="dl/rise-wake-day3.zip" download>Download .zip · 23 MB</a>
 </div>
-</div>
-</article>
-<article>
-<img src="img/d4.jpg" alt="Day 4" width="90" height="160" loading="lazy">
-<div class="b">
-<h2>Day 4</h2>
-<p class="h">POV: it&#x27;s 8:52 and you start at 9.</p>
-<p class="c" id="c4">POV: it&#x27;s 8:52 and you start at 9 😭 What&#x27;s the latest you&#x27;ve ever been to work? 👇 #wakeup #latetowork #relatable #morningroutine #buildinpublic</p>
-<div class="a">
-<button type="button" data-t="c4">Copy caption</button>
-<a class="d" href="dl/rise-wake-day4.zip" download>Download .zip · 20 MB</a>
-</div>
-</div>
-</article>
-<article>
-<img src="img/d5.jpg" alt="Day 5" width="90" height="160" loading="lazy">
-<div class="b">
-<h2>Day 5</h2>
-<p class="h">Hitting snooze 4 times a day costs you 9 full days a year.</p>
-<p class="c" id="c5">Snooze math is scary 😭 How many times do you snooze? 👇 #wakeup #snooze #relatable #morningroutine #buildinpublic</p>
-<div class="a">
-<button type="button" data-t="c5">Copy caption</button>
-<a class="d" href="dl/rise-wake-day5.zip" download>Download .zip · 20 MB</a>
-</div>
-</div>
-</article>
-<article>
-<img src="img/d6.jpg" alt="Day 6" width="90" height="160" loading="lazy">
-<div class="b">
-<h2>Day 6</h2>
-<p class="h">Things waking up late made me miss this month.</p>
-<p class="c" id="c6">Things waking up late made me miss 😭 What did it make you miss? 👇 #wakeup #relatable #snooze #morningroutine #buildinpublic</p>
-<div class="a">
-<button type="button" data-t="c6">Copy caption</button>
-<a class="d" href="dl/rise-wake-day6.zip" download>Download .zip · 20 MB</a>
-</div>
-</div>
-</article>
-<article>
-<img src="img/d7.jpg" alt="Day 7" width="90" height="160" loading="lazy">
-<div class="b">
-<h2>Day 7</h2>
-<p class="h">An alarm you can&#x27;t turn off. Here&#x27;s exactly how it works.</p>
-<p class="c" id="c7">Here&#x27;s exactly how my alarm works. Would you use it? Comment WAKE 👇 #wakeup #snooze #relatable #morningroutine #buildinpublic</p>
-<div class="a">
-<button type="button" data-t="c7">Copy caption</button>
-<a class="d" href="dl/rise-wake-day7.zip" download>Download .zip · 19 MB</a>
-</div>
-</div>
-</article>
-</section>
-</main>
 <script src="app.js"></script>
 </body>
 </html>

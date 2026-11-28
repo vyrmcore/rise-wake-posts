@@ -208,6 +208,18 @@
         "dl/day7/rise-wake-day7-07.png",
         "dl/day7/rise-wake-day7-08.png"
       ]
+    },
+    {
+      "day": 8,
+      "label": "Hook test 1",
+      "posted": false,
+      "kind": "video",
+      "thumb": "img/h1.jpg",
+      "video": "v/h1.mp4",
+      "file": "dl/rise-wake-hook-test-1.mp4",
+      "caption": "It's not you. It's your brain. Is this you every morning? 👇 #wakeup #snooze #relatable #morningroutine #buildinpublic",
+      "song": "original sound",
+      "artist": "aetherial.luminaire"
     }
   ]
 }

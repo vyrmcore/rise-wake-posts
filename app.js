@@ -553,14 +553,14 @@ function init(data) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "tile";
-    b.setAttribute("aria-label", "Day " + p.day);
+    b.setAttribute("aria-label", p.label || ("Day " + p.day));
     const img = document.createElement("img");
     img.src = p.thumb;
     img.alt = "";
     img.width = 360;
     img.height = 640;
     const lab = document.createElement("b");
-    lab.textContent = "Day " + p.day;
+    lab.textContent = p.label || ("Day " + p.day);
     b.append(img, lab);
     if (p.posted) {
       const badge = document.createElement("span");

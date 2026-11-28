@@ -1,260 +1,22 @@
-const POSTS = [
-  {
-    "day": 1,
-    "kind": "video",
-    "thumb": "img/d1.jpg",
-    "video": "v/d1.mp4",
-    "file": "dl/rise-wake-day1.mp4",
-    "caption": "Day 1 of trying to fix waking up late. Your alarm is not waking you up. It is putting you back to sleep. I am building one that will not shut up until you walk 1,000 steps. Be honest: how many alarms do you set? Comment your number.\n\n#wakeup #morningroutine #alarmclock #buildinpublic #snooze"
-  },
-  {
-    "day": 2,
-    "kind": "slides",
-    "thumb": "img/d2.jpg",
-    "slides": [
-      "v/2/01.jpg",
-      "v/2/02.jpg",
-      "v/2/03.jpg",
-      "v/2/04.jpg",
-      "v/2/05.jpg",
-      "v/2/06.jpg",
-      "v/2/07.jpg",
-      "v/2/08.jpg",
-      "v/2/09.jpg",
-      "v/2/10.jpg"
-    ],
-    "file": "dl/rise-wake-day2.zip",
-    "caption": "Be honest. How much would you pay? 👇 #wakeup #snooze #relatable #morningroutine #buildinpublic"
-  },
-  {
-    "day": 3,
-    "kind": "slides",
-    "thumb": "img/d3.jpg",
-    "slides": [
-      "v/3/01.jpg",
-      "v/3/02.jpg",
-      "v/3/03.jpg",
-      "v/3/04.jpg",
-      "v/3/05.jpg",
-      "v/3/06.jpg",
-      "v/3/07.jpg",
-      "v/3/08.jpg",
-      "v/3/09.jpg"
-    ],
-    "file": "dl/rise-wake-day3.zip",
-    "caption": "Comment 'ME' if you need this 😭 #wakeup #snooze #relatable #morningroutine #buildinpublic"
-  },
-  {
-    "day": 4,
-    "kind": "slides",
-    "thumb": "img/d4.jpg",
-    "slides": [
-      "v/4/01.jpg",
-      "v/4/02.jpg",
-      "v/4/03.jpg",
-      "v/4/04.jpg",
-      "v/4/05.jpg",
-      "v/4/06.jpg",
-      "v/4/07.jpg",
-      "v/4/08.jpg"
-    ],
-    "file": "dl/rise-wake-day4.zip",
-    "caption": "POV: it's 8:52 and you start at 9 😭 What's the latest you've ever been to work? 👇 #wakeup #latetowork #relatable #morningroutine #buildinpublic"
-  },
-  {
-    "day": 5,
-    "kind": "slides",
-    "thumb": "img/d5.jpg",
-    "slides": [
-      "v/5/01.jpg",
-      "v/5/02.jpg",
-      "v/5/03.jpg",
-      "v/5/04.jpg",
-      "v/5/05.jpg",
-      "v/5/06.jpg",
-      "v/5/07.jpg",
-      "v/5/08.jpg"
-    ],
-    "file": "dl/rise-wake-day5.zip",
-    "caption": "Snooze math is scary 😭 How many times do you snooze? 👇 #wakeup #snooze #relatable #morningroutine #buildinpublic"
-  },
-  {
-    "day": 6,
-    "kind": "slides",
-    "thumb": "img/d6.jpg",
-    "slides": [
-      "v/6/01.jpg",
-      "v/6/02.jpg",
-      "v/6/03.jpg",
-      "v/6/04.jpg",
-      "v/6/05.jpg",
-      "v/6/06.jpg",
-      "v/6/07.jpg",
-      "v/6/08.jpg"
-    ],
-    "file": "dl/rise-wake-day6.zip",
-    "caption": "Things waking up late made me miss 😭 What did it make you miss? 👇 #wakeup #relatable #snooze #morningroutine #buildinpublic"
-  },
-  {
-    "day": 7,
-    "kind": "slides",
-    "thumb": "img/d7.jpg",
-    "slides": [
-      "v/7/01.jpg",
-      "v/7/02.jpg",
-      "v/7/03.jpg",
-      "v/7/04.jpg",
-      "v/7/05.jpg",
-      "v/7/06.jpg",
-      "v/7/07.jpg",
-      "v/7/08.jpg"
-    ],
-    "file": "dl/rise-wake-day7.zip",
-    "caption": "Here's exactly how my alarm works. Would you use it? Comment WAKE 👇 #wakeup #snooze #relatable #morningroutine #buildinpublic"
-  }
-];
-
-const grid = document.getElementById("grid");
-const viewer = document.getElementById("viewer");
-const stage = document.getElementById("stage");
-const media = document.getElementById("media");
-const dots = document.getElementById("dots");
-const fxCap = document.getElementById("fxCap");
-const btnClose = document.getElementById("btnClose");
-const btnCopy = document.getElementById("btnCopy");
-const btnDl = document.getElementById("btnDl");
-
+let POSTS = [];
 let cur = null;
-let idx = 0;
-let vid = null;
-let track = null;
-let drag = null;
-let copyT = 0;
+let feedEl = null;
+let viewer, stage, feed, grid, io, wheelLock = false, copyT = 0;
 
-POSTS.forEach(function (p) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "tile";
-  b.setAttribute("aria-label", "Day " + p.day);
-  const img = document.createElement("img");
-  img.src = p.thumb;
-  img.alt = "";
-  img.width = 360;
-  img.height = 640;
-  const lab = document.createElement("b");
-  lab.textContent = "Day " + p.day;
-  b.append(img, lab);
-  b.addEventListener("click", function () { openPost(p.day, true); });
-  grid.appendChild(b);
-});
+const ICONS = {
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  copy: '<svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="14" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>',
+  dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 12l6 6 6-6M4 20h16"/></svg>',
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 21s-6.6-4.2-9.3-8.1C.8 10 1.7 6.4 4.6 5.1c1.9-.9 4.1-.2 5.4 1.5 1.3-1.7 3.5-2.4 5.4-1.5 2.9 1.3 3.8 4.9 1.9 7.8C18.6 16.8 12 21 12 21z"/></svg>',
+  comment: '<svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8.8L4 21.5V17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>',
+  bookmark: '<svg viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-3.8L5 22V3a1 1 0 0 1 1-1z"/></svg>',
+  share: '<svg viewBox="0 0 24 24"><path d="M14 3.5v4C7.5 8 4.2 12.2 3 19c3.3-3.2 6.4-4.3 11-4.3V19l8-7.8L14 3.5z"/></svg>',
+  note: '<svg viewBox="0 0 24 24"><path d="M9 17.6a2.6 2.6 0 1 1-2.1-2.55V7.7l11-2.4v9.7a2.6 2.6 0 1 1-2.1-2.55V8.35L9 10.15V17.6z"/></svg>'
+};
 
 function postByDay(d) {
   return POSTS.find(function (p) { return p.day === d; });
 }
-
-function openPost(day, push) {
-  const p = postByDay(day);
-  if (!p) return;
-  cur = p;
-  idx = 0;
-  fxCap.textContent = p.caption;
-  btnDl.href = p.file;
-  const name = p.file.split("/").pop();
-  btnDl.setAttribute("download", name);
-  btnCopy.classList.remove("ok");
-  media.innerHTML = "";
-  dots.innerHTML = "";
-  dots.hidden = true;
-  vid = null;
-  track = null;
-  if (p.kind === "video") {
-    vid = document.createElement("video");
-    vid.src = p.video;
-    vid.playsInline = true;
-    vid.setAttribute("playsinline", "");
-    vid.setAttribute("webkit-playsinline", "");
-    vid.preload = "auto";
-    vid.loop = true;
-    media.appendChild(vid);
-    const play = function () {
-      const r = vid.play();
-      if (r && r.catch) r.catch(function () { vid.muted = true; vid.play(); });
-    };
-    if (vid.readyState >= 2) play();
-    else vid.addEventListener("canplay", play, { once: true });
-  } else {
-    track = document.createElement("div");
-    track.className = "track";
-    p.slides.forEach(function (src) {
-      const im = document.createElement("img");
-      im.src = src;
-      im.alt = "";
-      im.draggable = false;
-      track.appendChild(im);
-    });
-    media.appendChild(track);
-    p.slides.forEach(function (_, i) {
-      const d = document.createElement("i");
-      if (i === 0) d.className = "on";
-      dots.appendChild(d);
-    });
-    dots.hidden = false;
-    setSlide(0, false);
-  }
-  viewer.hidden = false;
-  document.body.classList.add("locked");
-  const hash = "#" + day;
-  if (push && location.hash !== hash) history.pushState({ day: day }, "", hash);
-}
-
-function setSlide(n, animate) {
-  if (!cur || cur.kind !== "slides") return;
-  const max = cur.slides.length - 1;
-  idx = Math.max(0, Math.min(max, n));
-  if (track) {
-    track.style.transition = animate === false ? "none" : "transform .28s ease";
-    track.style.transform = "translateX(" + (-idx * 100) + "%)";
-  }
-  Array.from(dots.children).forEach(function (d, i) {
-    d.className = i === idx ? "on" : "";
-  });
-}
-
-function hideViewer() {
-  if (vid) { vid.pause(); vid.removeAttribute("src"); vid.load(); vid = null; }
-  viewer.hidden = true;
-  document.body.classList.remove("locked");
-  stage.style.transform = "";
-  viewer.style.background = "";
-  cur = null;
-}
-
-function closePost() {
-  hideViewer();
-  if (location.hash) history.pushState({}, "", location.pathname + location.search);
-}
-
-function showFromHash() {
-  const d = parseInt((location.hash || "").replace("#", ""), 10);
-  if (d) openPost(d, false);
-  else if (cur) hideViewer();
-}
-
-btnClose.addEventListener("click", function (e) { e.stopPropagation(); closePost(); });
-btnCopy.addEventListener("click", function (e) {
-  e.stopPropagation();
-  if (!cur) return;
-  const t = cur.caption;
-  const done = function () {
-    btnCopy.classList.add("ok");
-    clearTimeout(copyT);
-    copyT = setTimeout(function () { btnCopy.classList.remove("ok"); }, 1400);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(t).then(done).catch(function () { fallbackCopy(t, done); });
-  } else fallbackCopy(t, done);
-});
-btnDl.addEventListener("click", function (e) { e.stopPropagation(); });
 
 function fallbackCopy(t, done) {
   const a = document.createElement("textarea");
@@ -268,89 +30,384 @@ function fallbackCopy(t, done) {
   done();
 }
 
-document.addEventListener("keydown", function (e) {
-  if (viewer.hidden) return;
-  if (e.key === "Escape") { closePost(); return; }
-  if (e.key === "ArrowRight") setSlide(idx + 1, true);
-  if (e.key === "ArrowLeft") setSlide(idx - 1, true);
-  if (e.key === " " && vid) {
-    e.preventDefault();
-    if (vid.paused) vid.play(); else vid.pause();
-  }
-});
-
-window.addEventListener("popstate", showFromHash);
-
-function isFine() {
-  return window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+function copyText(t, done) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(done).catch(function () { fallbackCopy(t, done); });
+  } else fallbackCopy(t, done);
 }
 
-stage.addEventListener("pointerdown", function (e) {
-  if (e.target.closest && e.target.closest(".ib")) return;
-  if (e.button && e.button !== 0) return;
-  drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0, axis: null, t: Date.now() };
-  try { stage.setPointerCapture(e.pointerId); } catch (err) {}
-});
+function markCopied(el) {
+  el.classList.add("ok");
+  clearTimeout(el._ct);
+  el._ct = setTimeout(function () { el.classList.remove("ok"); }, 1400);
+}
 
-stage.addEventListener("pointermove", function (e) {
-  if (!drag || e.pointerId !== drag.id) return;
-  drag.dx = e.clientX - drag.x;
-  drag.dy = e.clientY - drag.y;
-  if (!drag.axis) {
-    if (Math.abs(drag.dx) < 8 && Math.abs(drag.dy) < 8) return;
-    drag.axis = Math.abs(drag.dy) > Math.abs(drag.dx) ? "v" : "h";
+function setSlide(post, n, animate) {
+  const p = post._post;
+  if (!p || p.kind !== "slides") return;
+  const max = p.slides.length - 1;
+  post._idx = Math.max(0, Math.min(max, n));
+  if (post._track) {
+    post._track.style.transition = animate === false ? "none" : "transform .28s ease";
+    post._track.style.transform = "translateX(" + (-post._idx * 100) + "%)";
   }
-  if (drag.axis === "v") {
-    const y = Math.max(0, drag.dy);
-    stage.style.transition = "none";
-    stage.style.transform = "translateY(" + y + "px)";
-    viewer.style.background = "rgba(0,0,0," + Math.max(0.2, 1 - y / 400) + ")";
-  } else if (drag.axis === "h" && track) {
-    const w = stage.clientWidth;
-    let x = drag.dx;
-    if ((idx === 0 && x > 0) || (idx === cur.slides.length - 1 && x < 0)) x *= 0.35;
-    track.style.transition = "none";
-    track.style.transform = "translateX(calc(" + (-idx * 100) + "% + " + x + "px))";
+  if (post._dots) {
+    Array.from(post._dots.children).forEach(function (d, i) {
+      d.className = i === post._idx ? "on" : "";
+    });
   }
-});
+}
 
-function endDrag(e) {
-  if (!drag || (e && e.pointerId !== drag.id)) return;
-  const d = drag;
-  drag = null;
-  const dt = Math.max(1, Date.now() - d.t);
-  const vx = d.dx / dt;
-  const vy = d.dy / dt;
-  if (d.axis === "v") {
-    if (d.dy > 90 || vy > 0.5) { closePost(); return; }
-    stage.style.transition = "transform .25s ease";
-    stage.style.transform = "";
-    viewer.style.background = "";
-    return;
-  }
-  if (d.axis === "h" && track) {
-    const w = stage.clientWidth;
-    if (d.dx < -Math.min(56, w * 0.14) || vx < -0.4) setSlide(idx + 1, true);
-    else if (d.dx > Math.min(56, w * 0.14) || vx > 0.4) setSlide(idx - 1, true);
-    else setSlide(idx, true);
-    return;
-  }
-  if (Math.abs(d.dx) < 8 && Math.abs(d.dy) < 8) {
-    if (vid) {
-      if (vid.paused) vid.play(); else vid.pause();
+function playVid(v) {
+  const r = v.play();
+  if (r && r.catch) r.catch(function () { v.muted = true; v.play(); });
+}
+
+function pauseAll() {
+  feed.querySelectorAll("video").forEach(function (v) { v.pause(); });
+}
+
+function closePost() {
+  pauseAll();
+  viewer.hidden = true;
+  document.body.classList.remove("locked");
+  cur = null;
+  if (location.hash) history.pushState({}, "", location.pathname + location.search);
+}
+
+function currentIndex() {
+  if (!cur) return 0;
+  const i = POSTS.findIndex(function (p) { return p.day === cur.day; });
+  return i < 0 ? 0 : i;
+}
+
+function goDay(delta) {
+  const i = currentIndex() + delta;
+  if (i < 0 || i >= POSTS.length) return;
+  const el = feed.querySelector('[data-day="' + POSTS[i].day + '"]');
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function setCurrent(post) {
+  const p = post._post;
+  if (!p || (cur && cur.day === p.day)) return;
+  cur = p;
+  const hash = "#" + p.day;
+  if (location.hash !== hash) history.replaceState({ day: p.day }, "", hash);
+}
+
+function bindSwipe(post) {
+  const media = post.querySelector(".media");
+  let drag = null;
+  media.addEventListener("pointerdown", function (e) {
+    if (e.button && e.button !== 0) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0, axis: null, t: Date.now(), st: feed.scrollTop };
+  });
+  media.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag.dx = e.clientX - drag.x;
+    drag.dy = e.clientY - drag.y;
+    if (!drag.axis) {
+      if (Math.abs(drag.dx) < 8 && Math.abs(drag.dy) < 8) return;
+      drag.axis = Math.abs(drag.dy) > Math.abs(drag.dx) ? "v" : "h";
+      if (drag.axis === "h") {
+        try { media.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+    }
+    if (drag.axis === "h" && post._track) {
+      e.preventDefault();
+      const w = post.clientWidth;
+      let x = drag.dx;
+      if ((post._idx === 0 && x > 0) || (post._idx === post._post.slides.length - 1 && x < 0)) x *= 0.35;
+      post._track.style.transition = "none";
+      post._track.style.transform = "translateX(calc(" + (-post._idx * 100) + "% + " + x + "px))";
+    }
+  }, { passive: false });
+  function end(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    const d = drag;
+    drag = null;
+    const dt = Math.max(1, Date.now() - d.t);
+    const vx = d.dx / dt;
+    const vy = d.dy / dt;
+    if (d.axis === "h" && post._track) {
+      const w = post.clientWidth;
+      if (d.dx < -Math.min(56, w * 0.14) || vx < -0.4) setSlide(post, post._idx + 1, true);
+      else if (d.dx > Math.min(56, w * 0.14) || vx > 0.4) setSlide(post, post._idx - 1, true);
+      else setSlide(post, post._idx, true);
       return;
     }
-    if (cur && cur.kind === "slides" && (isFine() || d.t)) {
-      const r = stage.getBoundingClientRect();
-      const x = d.x - r.left;
-      if (x < r.width * 0.3) setSlide(idx - 1, true);
-      else if (x > r.width * 0.7) setSlide(idx + 1, true);
+    if (d.axis === "v") {
+      if (Math.abs(d.dy) > 80 || Math.abs(vy) > 0.45) goDay(d.dy < 0 ? 1 : -1);
+      return;
     }
+    if (Math.abs(d.dx) < 8 && Math.abs(d.dy) < 8) {
+      const v = post.querySelector("video");
+      if (v) {
+        if (v.paused) playVid(v); else v.pause();
+        return;
+      }
+      if (post._track) {
+        const r = post.getBoundingClientRect();
+        const x = d.x - r.left;
+        if (x < r.width * 0.3) setSlide(post, post._idx - 1, true);
+        else if (x > r.width * 0.7) setSlide(post, post._idx + 1, true);
+      }
+    }
+  }
+  media.addEventListener("pointerup", end);
+  media.addEventListener("pointercancel", end);
+}
+
+function buildPost(p) {
+  const post = document.createElement("article");
+  post.className = "post";
+  post.dataset.day = String(p.day);
+  post._post = p;
+  post._idx = 0;
+
+  const media = document.createElement("div");
+  media.className = "media";
+  if (p.kind === "video") {
+    const vid = document.createElement("video");
+    vid.src = p.video;
+    vid.playsInline = true;
+    vid.setAttribute("playsinline", "");
+    vid.setAttribute("webkit-playsinline", "");
+    vid.preload = "metadata";
+    vid.loop = true;
+    media.appendChild(vid);
+    post._vid = vid;
+  } else {
+    const track = document.createElement("div");
+    track.className = "track";
+    p.slides.forEach(function (src) {
+      const im = document.createElement("img");
+      im.src = src;
+      im.alt = "";
+      im.draggable = false;
+      im.loading = "lazy";
+      track.appendChild(im);
+    });
+    media.appendChild(track);
+    post._track = track;
+  }
+  post.appendChild(media);
+
+  const dots = document.createElement("div");
+  dots.className = "dots";
+  if (p.kind === "slides") {
+    p.slides.forEach(function (_, i) {
+      const d = document.createElement("i");
+      if (i === 0) d.className = "on";
+      dots.appendChild(d);
+    });
+    post._dots = dots;
+  } else {
+    dots.hidden = true;
+  }
+  post.appendChild(dots);
+
+  const fx = document.createElement("aside");
+  fx.className = "fx";
+  const line = p.song + " - " + p.artist;
+  const loop = line + "   ·   " + line + "   ·   ";
+  fx.innerHTML =
+    '<div class="fade"></div>' +
+    '<div class="rail">' +
+      '<div class="av"><img src="img/avatar.jpg" alt=""><i class="plus"></i></div>' +
+      '<div class="ic">' + ICONS.heart + "<b>24</b></div>" +
+      '<div class="ic">' + ICONS.comment + "<b>3</b></div>" +
+      '<div class="ic">' + ICONS.bookmark + "<b>2</b></div>" +
+      '<div class="ic">' + ICONS.share + "<b>1</b></div>" +
+      '<div class="disc"></div>' +
+    "</div>" +
+    '<div class="meta">' +
+      '<div class="user">@aetherial.luminaire</div>' +
+      '<div class="cap"></div>' +
+      '<button type="button" class="song" aria-label="Copy song name">' +
+        ICONS.note +
+        '<span class="mq"><span class="mq-t">' + loop + "</span></span>" +
+        '<span class="copied">Copied</span>' +
+      "</button>" +
+    "</div>";
+  fx.querySelector(".cap").textContent = p.caption;
+  fx.querySelector(".fade").setAttribute("aria-hidden","true");
+  fx.querySelector(".rail").setAttribute("aria-hidden","true");
+  const songBtn = fx.querySelector(".song");
+  requestAnimationFrame(function () {
+    const t = songBtn.querySelector(".mq-t");
+    const mq = songBtn.querySelector(".mq");
+    if (t && mq && t.scrollWidth / 2 <= mq.clientWidth + 2) {
+      t.textContent = line;
+      t.style.animation = "none";
+    }
+  });
+  songBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    copyText(line, function () { markCopied(songBtn); });
+  });
+  songBtn.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+  post.appendChild(fx);
+
+  const bar = document.createElement("div");
+  bar.className = "bar";
+  const btnClose = document.createElement("button");
+  btnClose.type = "button";
+  btnClose.className = "ib";
+  btnClose.setAttribute("aria-label", "Close");
+  btnClose.innerHTML = ICONS.close;
+  btnClose.addEventListener("click", function (e) { e.stopPropagation(); closePost(); });
+  bar.appendChild(btnClose);
+  if (p.posted) {
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = "Posted";
+    bar.appendChild(badge);
+  }
+  const sp = document.createElement("span");
+  sp.className = "sp";
+  bar.appendChild(sp);
+  const btnCopy = document.createElement("button");
+  btnCopy.type = "button";
+  btnCopy.className = "ib";
+  btnCopy.setAttribute("aria-label", "Copy caption");
+  btnCopy.innerHTML = ICONS.copy;
+  btnCopy.addEventListener("click", function (e) {
+    e.stopPropagation();
+    copyText(p.caption, function () { markCopied(btnCopy); });
+  });
+  bar.appendChild(btnCopy);
+  const btnDl = document.createElement("a");
+  btnDl.className = "ib";
+  btnDl.setAttribute("aria-label", "Download");
+  btnDl.href = p.file;
+  btnDl.setAttribute("download", p.file.split("/").pop());
+  btnDl.innerHTML = ICONS.dl;
+  btnDl.addEventListener("click", function (e) { e.stopPropagation(); });
+  bar.appendChild(btnDl);
+  post.appendChild(bar);
+
+  bindSwipe(post);
+  return post;
+}
+
+function buildFeed() {
+  feed.innerHTML = "";
+  POSTS.forEach(function (p) {
+    const post = buildPost(p);
+    feed.appendChild(post);
+    io.observe(post);
+  });
+}
+
+function openPost(day, push) {
+  const p = postByDay(day);
+  if (!p) return;
+  if (!feed.children.length) buildFeed();
+  POSTS.forEach(function (x) {
+    const el = feed.querySelector('[data-day="' + x.day + '"]');
+    if (el && x.kind === "slides") setSlide(el, 0, false);
+  });
+  viewer.hidden = false;
+  document.body.classList.add("locked");
+  cur = p;
+  const hash = "#" + day;
+  if (push && location.hash !== hash) history.pushState({ day: day }, "", hash);
+  const el = feed.querySelector('[data-day="' + day + '"]');
+  const jump = function () {
+    feed.style.scrollBehavior = "auto";
+    if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
+    requestAnimationFrame(function () { feed.style.scrollBehavior = ""; });
+  };
+  jump();
+  requestAnimationFrame(jump);
+}
+
+function showFromHash() {
+  const d = parseInt((location.hash || "").replace("#", ""), 10);
+  if (d) openPost(d, false);
+  else if (!viewer.hidden) {
+    pauseAll();
+    viewer.hidden = true;
+    document.body.classList.remove("locked");
+    cur = null;
   }
 }
 
-stage.addEventListener("pointerup", endDrag);
-stage.addEventListener("pointercancel", endDrag);
-stage.addEventListener("lostpointercapture", function () {});
+function onWheel(e) {
+  if (viewer.hidden) return;
+  if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+  e.preventDefault();
+  if (wheelLock) return;
+  if (Math.abs(e.deltaY) < 12) return;
+  wheelLock = true;
+  goDay(e.deltaY > 0 ? 1 : -1);
+  setTimeout(function () { wheelLock = false; }, 650);
+}
 
-if (location.hash) showFromHash();
+function init(data) {
+  POSTS = data.posts;
+  grid = document.getElementById("grid");
+  viewer = document.getElementById("viewer");
+  stage = document.getElementById("stage");
+  feed = document.getElementById("feed");
+
+  POSTS.forEach(function (p) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tile";
+    b.setAttribute("aria-label", "Day " + p.day);
+    const img = document.createElement("img");
+    img.src = p.thumb;
+    img.alt = "";
+    img.width = 360;
+    img.height = 640;
+    const lab = document.createElement("b");
+    lab.textContent = "Day " + p.day;
+    b.append(img, lab);
+    if (p.posted) {
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = "Posted";
+      b.appendChild(badge);
+    }
+    b.addEventListener("click", function () { openPost(p.day, true); });
+    grid.appendChild(b);
+  });
+
+  io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      const post = en.target;
+      const v = post._vid;
+      const on = en.isIntersecting && en.intersectionRatio >= 0.6;
+      if (v) {
+        if (on) playVid(v);
+        else v.pause();
+      }
+      if (on) setCurrent(post);
+    });
+  }, { root: feed, threshold: [0.6, 0.9] });
+
+  document.addEventListener("keydown", function (e) {
+    if (viewer.hidden) return;
+    if (e.key === "Escape") { closePost(); return; }
+    if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); goDay(1); return; }
+    if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); goDay(-1); return; }
+    const post = cur && feed.querySelector('[data-day="' + cur.day + '"]');
+    if (e.key === "ArrowRight" && post) setSlide(post, post._idx + 1, true);
+    if (e.key === "ArrowLeft" && post) setSlide(post, post._idx - 1, true);
+    if (e.key === " " && post && post._vid) {
+      e.preventDefault();
+      if (post._vid.paused) playVid(post._vid); else post._vid.pause();
+    }
+  });
+
+  viewer.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("popstate", showFromHash);
+  if (location.hash) showFromHash();
+}
+
+fetch("data.json")
+  .then(function (r) { return r.json(); })
+  .then(init);

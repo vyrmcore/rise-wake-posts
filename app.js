@@ -48,69 +48,49 @@ function fileName(url) {
   return url.split("/").pop();
 }
 
-function canShareFiles() {
-  if (!(navigator.canShare && typeof File !== "undefined")) return false;
-  try {
-    return navigator.canShare({ files: [new File(["x"], "x.png", { type: "image/png" })] });
-  } catch (err) {
-    return false;
-  }
-}
+const blobCache = new Map();
 
-const fileCache = new Map();
-
-function loadFiles(urls) {
-  const key = urls.join("|");
-  if (fileCache.has(key)) return fileCache.get(key);
-  const job = Promise.all(urls.map(function (url) {
-    return fetch(url).then(function (r) {
-      if (!r.ok) throw new Error("fetch");
-      return r.blob().then(function (b) {
-        const name = fileName(url);
-        const type = b.type || "image/png";
-        return new File([b], name, { type: type });
-      });
-    });
-  }));
-  fileCache.set(key, job);
+function loadBlob(url) {
+  if (blobCache.has(url)) return blobCache.get(url);
+  const job = fetch(url).then(function (r) {
+    if (!r.ok) throw new Error("fetch");
+    return r.blob();
+  });
+  blobCache.set(url, job);
   return job;
 }
 
-function prefetchFiles(urls) {
-  if (urls && urls.length > 1 && canShareFiles()) loadFiles(urls).catch(function () {});
+function saveBlob(blob, name) {
+  const href = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = href;
+  a.setAttribute("download", name);
+  a.rel = "noopener";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(href); }, 4000);
 }
 
-function saveUrls(urls) {
-  urls.forEach(function (url, i) {
-    setTimeout(function () {
-      const a = document.createElement("a");
-      a.href = url;
-      a.setAttribute("download", fileName(url));
-      a.rel = "noopener";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    }, i * 550);
-  });
-}
-
-function shareOrSave(urls, done) {
+function saveUrls(urls, done) {
   const finish = function () { if (done) done(); };
-  const fallback = function () {
-    saveUrls(urls);
-    setTimeout(finish, urls.length * 550 + 200);
-  };
-  if (!canShareFiles()) {
-    fallback();
-    return;
+  if (!urls || !urls.length) { finish(); return; }
+  urls.forEach(function (url) { loadBlob(url).catch(function () {}); });
+  let i = 0;
+  function next() {
+    if (i >= urls.length) { finish(); return; }
+    const url = urls[i];
+    i += 1;
+    loadBlob(url).then(function (blob) {
+      saveBlob(blob, fileName(url));
+      if (i >= urls.length) setTimeout(finish, 200);
+      else setTimeout(next, 700);
+    }).catch(function () {
+      if (i >= urls.length) finish();
+      else setTimeout(next, 700);
+    });
   }
-  loadFiles(urls).then(function (files) {
-    if (!navigator.canShare({ files: files })) throw new Error("noshare");
-    return navigator.share({ files: files });
-  }).then(finish).catch(function (err) {
-    if (err && err.name === "AbortError") { finish(); return; }
-    fallback();
-  });
+  next();
 }
 
 function setSlide(post, n, animate) {
@@ -467,25 +447,36 @@ function buildPost(p) {
   });
   bar.appendChild(btnCopy);
   const files = p.files && p.files.length ? p.files : (p.file ? [p.file] : []);
-  const btnDl = document.createElement(files.length === 1 ? "a" : "button");
+  const btnDl = document.createElement("button");
+  btnDl.type = "button";
   btnDl.className = "ib";
   btnDl.setAttribute("aria-label", "Download");
   btnDl.innerHTML = ICONS.dl;
-  if (files.length === 1) {
-    btnDl.href = files[0];
-    btnDl.setAttribute("download", fileName(files[0]));
-    btnDl.addEventListener("click", function (e) { e.stopPropagation(); });
-  } else {
-    btnDl.type = "button";
-    btnDl.addEventListener("click", function (e) {
-      e.stopPropagation();
-      if (btnDl._busy) return;
-      btnDl._busy = true;
-      shareOrSave(files, function () { btnDl._busy = false; });
-    });
-  }
+  btnDl.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (btnDl._busy) return;
+    btnDl._busy = true;
+    saveUrls(files, function () { btnDl._busy = false; });
+  });
   bar.appendChild(btnDl);
   post.appendChild(bar);
+  if (p.kind === "slides" && files.length) {
+    const btnSlide = document.createElement("button");
+    btnSlide.type = "button";
+    btnSlide.className = "slide-dl";
+    btnSlide.setAttribute("aria-label", "Download this slide");
+    btnSlide.innerHTML = ICONS.dl;
+    btnSlide.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (btnSlide._busy) return;
+      const url = files[post._idx];
+      if (!url) return;
+      btnSlide._busy = true;
+      saveUrls([url], function () { btnSlide._busy = false; });
+    });
+    btnSlide.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+    post.appendChild(btnSlide);
+  }
 
   bindSwipe(post);
   return post;
@@ -526,7 +517,6 @@ function openPost(day, push) {
     if (el._vid) playVid(el._vid);
     playAudio(el);
   }
-  if (p.files) prefetchFiles(p.files);
   setTimeout(function () { if (holdDay === day) holdDay = null; }, 600);
 }
 
@@ -595,10 +585,7 @@ function init(data) {
         if (on) playAudio(post);
         else if (holdDay !== post._post.day) stopAudio(post);
       }
-      if (on) {
-        setCurrent(post);
-        if (post._post.files) prefetchFiles(post._post.files);
-      }
+      if (on) setCurrent(post);
     });
   }, { root: feed, threshold: [0.6, 0.9] });
 

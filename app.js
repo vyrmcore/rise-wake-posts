@@ -44,6 +44,75 @@ function markCopied(el) {
   el._ct = setTimeout(function () { el.classList.remove("ok"); }, 1400);
 }
 
+function fileName(url) {
+  return url.split("/").pop();
+}
+
+function canShareFiles() {
+  if (!(navigator.canShare && typeof File !== "undefined")) return false;
+  try {
+    return navigator.canShare({ files: [new File(["x"], "x.png", { type: "image/png" })] });
+  } catch (err) {
+    return false;
+  }
+}
+
+const fileCache = new Map();
+
+function loadFiles(urls) {
+  const key = urls.join("|");
+  if (fileCache.has(key)) return fileCache.get(key);
+  const job = Promise.all(urls.map(function (url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("fetch");
+      return r.blob().then(function (b) {
+        const name = fileName(url);
+        const type = b.type || "image/png";
+        return new File([b], name, { type: type });
+      });
+    });
+  }));
+  fileCache.set(key, job);
+  return job;
+}
+
+function prefetchFiles(urls) {
+  if (urls && urls.length > 1 && canShareFiles()) loadFiles(urls).catch(function () {});
+}
+
+function saveUrls(urls) {
+  urls.forEach(function (url, i) {
+    setTimeout(function () {
+      const a = document.createElement("a");
+      a.href = url;
+      a.setAttribute("download", fileName(url));
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }, i * 550);
+  });
+}
+
+function shareOrSave(urls, done) {
+  const finish = function () { if (done) done(); };
+  const fallback = function () {
+    saveUrls(urls);
+    setTimeout(finish, urls.length * 550 + 200);
+  };
+  if (!canShareFiles()) {
+    fallback();
+    return;
+  }
+  loadFiles(urls).then(function (files) {
+    if (!navigator.canShare({ files: files })) throw new Error("noshare");
+    return navigator.share({ files: files });
+  }).then(finish).catch(function (err) {
+    if (err && err.name === "AbortError") { finish(); return; }
+    fallback();
+  });
+}
+
 function setSlide(post, n, animate) {
   const p = post._post;
   if (!p || p.kind !== "slides") return;
@@ -397,13 +466,24 @@ function buildPost(p) {
     copyText(p.caption, function () { markCopied(btnCopy); });
   });
   bar.appendChild(btnCopy);
-  const btnDl = document.createElement("a");
+  const files = p.files && p.files.length ? p.files : (p.file ? [p.file] : []);
+  const btnDl = document.createElement(files.length === 1 ? "a" : "button");
   btnDl.className = "ib";
   btnDl.setAttribute("aria-label", "Download");
-  btnDl.href = p.file;
-  btnDl.setAttribute("download", p.file.split("/").pop());
   btnDl.innerHTML = ICONS.dl;
-  btnDl.addEventListener("click", function (e) { e.stopPropagation(); });
+  if (files.length === 1) {
+    btnDl.href = files[0];
+    btnDl.setAttribute("download", fileName(files[0]));
+    btnDl.addEventListener("click", function (e) { e.stopPropagation(); });
+  } else {
+    btnDl.type = "button";
+    btnDl.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (btnDl._busy) return;
+      btnDl._busy = true;
+      shareOrSave(files, function () { btnDl._busy = false; });
+    });
+  }
   bar.appendChild(btnDl);
   post.appendChild(bar);
 
@@ -446,6 +526,7 @@ function openPost(day, push) {
     if (el._vid) playVid(el._vid);
     playAudio(el);
   }
+  if (p.files) prefetchFiles(p.files);
   setTimeout(function () { if (holdDay === day) holdDay = null; }, 600);
 }
 
@@ -514,7 +595,10 @@ function init(data) {
         if (on) playAudio(post);
         else if (holdDay !== post._post.day) stopAudio(post);
       }
-      if (on) setCurrent(post);
+      if (on) {
+        setCurrent(post);
+        if (post._post.files) prefetchFiles(post._post.files);
+      }
     });
   }, { root: feed, threshold: [0.6, 0.9] });
 

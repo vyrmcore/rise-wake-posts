@@ -61,9 +61,14 @@ function setSlide(post, n, animate) {
 }
 
 function playVid(v) {
-  v.muted = true;
+  v.muted = !soundOn;
   const r = v.play();
-  if (r && r.catch) r.catch(function () {});
+  if (r && r.catch) r.catch(function () {
+    v.muted = true;
+    soundOn = false;
+    syncMuteUI();
+    v.play().catch(function () {});
+  });
 }
 
 function audioOffset(p) {
@@ -134,6 +139,7 @@ function syncMuteUI() {
     d.setAttribute("aria-label", soundOn ? "Mute sound" : "Unmute sound");
   });
   feed.querySelectorAll("audio").forEach(function (a) { a.muted = !soundOn; });
+  feed.querySelectorAll("video").forEach(function (v) { v.muted = !soundOn; });
 }
 
 function toggleMute(e) {
@@ -142,7 +148,9 @@ function toggleMute(e) {
   syncMuteUI();
   if (!soundOn || !feed) return;
   const post = cur && feed.querySelector('[data-day="' + cur.day + '"]');
-  if (post) playAudio(post);
+  if (!post) return;
+  if (post._vid) playVid(post._vid);
+  playAudio(post);
 }
 
 function closePost() {
@@ -260,9 +268,6 @@ function buildPost(p) {
     vid.setAttribute("webkit-playsinline", "");
     vid.preload = "metadata";
     vid.loop = true;
-    vid.muted = true;
-    vid.defaultMuted = true;
-    vid.setAttribute("muted", "");
     media.appendChild(vid);
     post._vid = vid;
   } else {
@@ -281,7 +286,7 @@ function buildPost(p) {
   }
   if (p.previewUrl) {
     const aud = document.createElement("audio");
-    aud.preload = "metadata";
+    aud.preload = "none";
     aud.src = p.previewUrl;
     aud.setAttribute("playsinline", "");
     if (!(audioOffset(p) > 0)) aud.loop = true;
@@ -437,7 +442,10 @@ function openPost(day, push) {
   holdDay = day;
   jump();
   requestAnimationFrame(jump);
-  if (el) playAudio(el);
+  if (el) {
+    if (el._vid) playVid(el._vid);
+    playAudio(el);
+  }
   setTimeout(function () { if (holdDay === day) holdDay = null; }, 600);
 }
 

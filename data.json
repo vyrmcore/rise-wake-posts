@@ -232,6 +232,19 @@
       "caption": "Be honest, you hit snooze this morning. I'm building an alarm you physically can't ignore. Guess how it works? Comment your best guess 👇 #wakeup #snooze #doomscrolling #relatable #buildinpublic",
       "song": "original sound",
       "artist": "aetherial.luminaire"
+    },
+    {
+      "day": 101,
+      "label": "Post 001",
+      "posted": false,
+      "title": "Tell me you're a night owl without telling me",
+      "caption": "2 AM you vs 7 AM you. Which one wins at your house? 👇 #nightowl #wakeup #snooze #relatable #buildinpublic",
+      "kind": "video",
+      "thumb": "img/p001.jpg",
+      "video": "dl/rise-wake-post-001.mp4",
+      "file": "dl/rise-wake-post-001.mp4",
+      "song": "original sound",
+      "artist": "aetherial.luminaire"
     }
   ]
 }

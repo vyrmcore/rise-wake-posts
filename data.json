@@ -1664,6 +1664,32 @@
       "file": "dl/rise-wake-post-068.mp4",
       "song": "original sound",
       "artist": "aetherial.luminaire"
+    },
+    {
+      "day": 169,
+      "label": "Post 069",
+      "posted": false,
+      "title": "My mood forecast for tomorrow",
+      "caption": "What's your 7 AM forecast? 👇 #forecast #nightowl #relatable #mornings #buildinpublic",
+      "kind": "slides",
+      "thumb": "img/p069.jpg",
+      "slides": [
+        "v/p069/01.jpg",
+        "v/p069/02.jpg",
+        "v/p069/03.jpg",
+        "v/p069/04.jpg"
+      ],
+      "files": [
+        "dl/p069/rise-wake-post-069-01.jpg",
+        "dl/p069/rise-wake-post-069-02.jpg",
+        "dl/p069/rise-wake-post-069-03.jpg",
+        "dl/p069/rise-wake-post-069-04.jpg"
+      ],
+      "song": "That's How Strong My Love Is",
+      "artist": "Alicia Keys",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7b/ae/bb/7baebb3d-57c0-d77f-ec3a-7a0dbfef65ff/mzaf_17914790946304698070.plus.aac.p.m4a",
+      "trackViewUrl": "https://music.apple.com/us/album/thats-how-strong-my-love-is/341321353?i=341321659",
+      "source": "Octohog, 'Trending TikTok Sounds Today — With Brand Usage Rights', updated 28 November 2026 at 12:29 PM UTC: No. 23 on the list pulled from TikTok's own chart, 21.8K videos, marked Cleared. https://www.octohog.com/tools/trending-tiktok-sounds"
     }
   ]
 }

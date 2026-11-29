@@ -807,6 +807,62 @@
       "file": "dl/rise-wake-post-027.mp4",
       "song": "original sound",
       "artist": "aetherial.luminaire"
+    },
+    {
+      "day": 128,
+      "label": "Post 028",
+      "posted": false,
+      "title": "Stop doing this if you want to wake up early",
+      "caption": "Which one are you guilty of? 👇 #stopdoingthis #wakeupearly #nightowl #sleeptips #buildinpublic",
+      "kind": "slides",
+      "thumb": "img/p028.jpg",
+      "slides": [
+        "v/p028/01.jpg",
+        "v/p028/02.jpg",
+        "v/p028/03.jpg",
+        "v/p028/04.jpg",
+        "v/p028/05.jpg",
+        "v/p028/06.jpg"
+      ],
+      "files": [
+        "dl/p028/rise-wake-post-028-01.jpg",
+        "dl/p028/rise-wake-post-028-02.jpg",
+        "dl/p028/rise-wake-post-028-03.jpg",
+        "dl/p028/rise-wake-post-028-04.jpg",
+        "dl/p028/rise-wake-post-028-05.jpg",
+        "dl/p028/rise-wake-post-028-06.jpg"
+      ],
+      "song": "Vibin",
+      "artist": "Wxoda",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/ed/38/68ed38ff-5dc8-a84b-5b8f-1926a0761c4a/mzaf_11864859996603078329.plus.aac.p.m4a",
+      "trackViewUrl": "https://music.apple.com/us/album/vibin/6815791639?i=6815791640",
+      "source": "Octohog, 'Trending TikTok Sounds Today — With Brand Usage Rights', updated 28 November 2026 at 12:29 PM UTC: No. 12 on the list pulled from TikTok's own chart, 117.1K videos, marked Cleared. https://www.octohog.com/tools/trending-tiktok-sounds"
+    },
+    {
+      "day": 129,
+      "label": "Post 029",
+      "posted": false,
+      "title": "Sunday night sleep math hits different",
+      "caption": "Who else is doing this math right now? 👇 #sundayscaries #sundaynight #cantsleep #nightowl #buildinpublic",
+      "kind": "video",
+      "thumb": "img/p029.jpg",
+      "video": "dl/rise-wake-post-029.mp4",
+      "file": "dl/rise-wake-post-029.mp4",
+      "song": "original sound",
+      "artist": "aetherial.luminaire"
+    },
+    {
+      "day": 130,
+      "label": "Post 030",
+      "posted": false,
+      "title": "An alarm that only stops after 1,000 steps",
+      "caption": "Would this get you up? Be honest 👇 #wakeupearly #alarm #buildinpublic #nightowl #snooze",
+      "kind": "video",
+      "thumb": "img/p030.jpg",
+      "video": "dl/rise-wake-post-030.mp4",
+      "file": "dl/rise-wake-post-030.mp4",
+      "song": "original sound",
+      "artist": "aetherial.luminaire"
     }
   ]
 }

@@ -2547,6 +2547,32 @@
       "file": "dl/rise-wake-post-112.mp4",
       "song": "original sound",
       "artist": "aetherial.luminaire"
+    },
+    {
+      "day": 213,
+      "label": "Post 113",
+      "posted": false,
+      "title": "My sleep record just came back. It's ugly",
+      "caption": "This is not a medical test. It's a week of my life on paper. Swipe to the last line. Which number would be worse on yours? Comment it. #sleeprecord #nightowl #relatable #buildinpublic #snooze",
+      "kind": "slides",
+      "thumb": "img/p113.jpg",
+      "slides": [
+        "v/p113/01.jpg",
+        "v/p113/02.jpg",
+        "v/p113/03.jpg",
+        "v/p113/04.jpg"
+      ],
+      "files": [
+        "dl/p113/rise-wake-post-113-01.jpg",
+        "dl/p113/rise-wake-post-113-02.jpg",
+        "dl/p113/rise-wake-post-113-03.jpg",
+        "dl/p113/rise-wake-post-113-04.jpg"
+      ],
+      "song": "Bow Bow Bow",
+      "artist": "Zeddy Will",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/db/e4/56/dbe456fb-635e-3c4c-0dfc-cd436047b15d/mzaf_16729353401162894865.plus.aac.p.m4a",
+      "trackViewUrl": "https://music.apple.com/us/album/bow-bow-bow/6812415362?i=6812415364",
+      "source": "Octohog, 'Trending TikTok Sounds Today — With Brand Usage Rights', updated 28 November 2026 at 12:29 PM UTC: No. 22 on the list pulled from TikTok's own chart, 575.8K videos, marked Cleared. https://www.octohog.com/tools/trending-tiktok-sounds"
     }
   ]
 }

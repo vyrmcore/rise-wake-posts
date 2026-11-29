@@ -762,6 +762,51 @@
       "file": "dl/rise-wake-post-025.mp4",
       "song": "original sound",
       "artist": "aetherial.luminaire"
+    },
+    {
+      "day": 126,
+      "label": "Post 026",
+      "posted": false,
+      "title": "This or that: morning person edition",
+      "caption": "Comment your score out of 5 👇 #thisorthat #morningperson #nightowl #relatable #buildinpublic",
+      "kind": "slides",
+      "thumb": "img/p026.jpg",
+      "slides": [
+        "v/p026/01.jpg",
+        "v/p026/02.jpg",
+        "v/p026/03.jpg",
+        "v/p026/04.jpg",
+        "v/p026/05.jpg",
+        "v/p026/06.jpg",
+        "v/p026/07.jpg"
+      ],
+      "files": [
+        "dl/p026/rise-wake-post-026-01.jpg",
+        "dl/p026/rise-wake-post-026-02.jpg",
+        "dl/p026/rise-wake-post-026-03.jpg",
+        "dl/p026/rise-wake-post-026-04.jpg",
+        "dl/p026/rise-wake-post-026-05.jpg",
+        "dl/p026/rise-wake-post-026-06.jpg",
+        "dl/p026/rise-wake-post-026-07.jpg"
+      ],
+      "song": "Stolen From Each Other",
+      "artist": "Nova Charisma",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b0/ba/32/b0ba32c6-8fa2-de0a-ec7a-695626109301/mzaf_7598294513509320572.plus.aac.p.m4a",
+      "trackViewUrl": "https://music.apple.com/us/album/stolen-from-each-other/1746580966?i=1746581581",
+      "source": "Octohog, 'Trending TikTok Sounds Today — With Brand Usage Rights', updated 28 November 2026 at 12:29 PM UTC: No. 4 on the list pulled from TikTok's own chart, 30.7K videos, marked Cleared. https://www.octohog.com/tools/trending-tiktok-sounds"
+    },
+    {
+      "day": 127,
+      "label": "Post 027",
+      "posted": false,
+      "title": "Things my alarm has seen",
+      "caption": "What has your alarm seen? 👇 #pov #alarm #snooze #nightowl #buildinpublic",
+      "kind": "video",
+      "thumb": "img/p027.jpg",
+      "video": "dl/rise-wake-post-027.mp4",
+      "file": "dl/rise-wake-post-027.mp4",
+      "song": "original sound",
+      "artist": "aetherial.luminaire"
     }
   ]
 }

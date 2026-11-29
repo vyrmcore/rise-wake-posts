@@ -245,6 +245,64 @@
       "file": "dl/rise-wake-post-001.mp4",
       "song": "original sound",
       "artist": "aetherial.luminaire"
+    },
+    {
+      "day": 102,
+      "label": "Post 002",
+      "posted": false,
+      "title": "Ranking every excuse I've used for being late",
+      "caption": "Be honest, which excuse have you used this week? 👇 #late #wakeup #relatable #snooze #buildinpublic",
+      "kind": "slides",
+      "thumb": "img/p002.jpg",
+      "slides": [
+        "v/p002/01.jpg",
+        "v/p002/02.jpg",
+        "v/p002/03.jpg",
+        "v/p002/04.jpg",
+        "v/p002/05.jpg",
+        "v/p002/06.jpg",
+        "v/p002/07.jpg"
+      ],
+      "files": [
+        "dl/p002/rise-wake-post-002-01.jpg",
+        "dl/p002/rise-wake-post-002-02.jpg",
+        "dl/p002/rise-wake-post-002-03.jpg",
+        "dl/p002/rise-wake-post-002-04.jpg",
+        "dl/p002/rise-wake-post-002-05.jpg",
+        "dl/p002/rise-wake-post-002-06.jpg",
+        "dl/p002/rise-wake-post-002-07.jpg"
+      ],
+      "song": "A Couple Minutes",
+      "artist": "Olivia Dean",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/86/aa/c386aa57-9cd9-42d5-8406-7e805c33119e/mzaf_15443155590438636047.plus.aac.p.m4a",
+      "trackViewUrl": "https://music.apple.com/us/album/a-couple-minutes/1817609404?i=1817609514",
+      "source": "Octohog, 'Trending TikTok Sounds Today — With Brand Usage Rights', updated 28 November 2026 at 12:29 PM UTC: No. 13 on the list pulled from TikTok's own chart, 360K videos, marked Cleared. https://www.octohog.com/tools/trending-tiktok-sounds"
+    },
+    {
+      "day": 103,
+      "label": "Post 003",
+      "posted": false,
+      "title": "Things nobody tells you about being a night owl",
+      "caption": "Which one hit too close? 👇 #nightowl #wakeup #relatable #sleep #buildinpublic",
+      "kind": "slides",
+      "thumb": "img/p003.jpg",
+      "slides": [
+        "v/p003/01.jpg",
+        "v/p003/02.jpg",
+        "v/p003/03.jpg",
+        "v/p003/04.jpg"
+      ],
+      "files": [
+        "dl/p003/rise-wake-post-003-01.jpg",
+        "dl/p003/rise-wake-post-003-02.jpg",
+        "dl/p003/rise-wake-post-003-03.jpg",
+        "dl/p003/rise-wake-post-003-04.jpg"
+      ],
+      "song": "nothing",
+      "artist": "Steve Lacy",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/06/97/43/06974392-0342-a5f0-f8ba-0c7a7e62bd0c/mzaf_6247541630954684284.plus.aac.p.m4a",
+      "trackViewUrl": "https://music.apple.com/us/album/nothing/6773775032?i=6773775304",
+      "source": "Octohog, 'Trending TikTok Sounds Today — With Brand Usage Rights', updated 28 November 2026 at 12:29 PM UTC: No. 3 on the list pulled from TikTok's own chart, 107.5K videos, marked Cleared. https://www.octohog.com/tools/trending-tiktok-sounds"
     }
   ]
 }

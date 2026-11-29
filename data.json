@@ -303,6 +303,47 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/06/97/43/06974392-0342-a5f0-f8ba-0c7a7e62bd0c/mzaf_6247541630954684284.plus.aac.p.m4a",
       "trackViewUrl": "https://music.apple.com/us/album/nothing/6773775032?i=6773775304",
       "source": "Octohog, 'Trending TikTok Sounds Today — With Brand Usage Rights', updated 28 November 2026 at 12:29 PM UTC: No. 3 on the list pulled from TikTok's own chart, 107.5K videos, marked Cleared. https://www.octohog.com/tools/trending-tiktok-sounds"
+    },
+    {
+      "day": 104,
+      "label": "Post 004",
+      "posted": false,
+      "title": "Over half of all mornings start with a snooze",
+      "caption": "How many times did you hit snooze today? Be honest 👇 #snooze #wakeup #sleep #relatable #buildinpublic",
+      "kind": "video",
+      "thumb": "img/p004.jpg",
+      "video": "dl/rise-wake-post-004.mp4",
+      "file": "dl/rise-wake-post-004.mp4",
+      "song": "original sound",
+      "artist": "aetherial.luminaire"
+    },
+    {
+      "day": 105,
+      "label": "Post 005",
+      "posted": false,
+      "title": "My boss texted me at 9:14 AM",
+      "caption": "Has your boss ever caught you like this? 👇 #late #wakeup #relatable #worklife #buildinpublic",
+      "kind": "slides",
+      "thumb": "img/p005.jpg",
+      "slides": [
+        "v/p005/01.jpg",
+        "v/p005/02.jpg",
+        "v/p005/03.jpg",
+        "v/p005/04.jpg",
+        "v/p005/05.jpg"
+      ],
+      "files": [
+        "dl/p005/rise-wake-post-005-01.jpg",
+        "dl/p005/rise-wake-post-005-02.jpg",
+        "dl/p005/rise-wake-post-005-03.jpg",
+        "dl/p005/rise-wake-post-005-04.jpg",
+        "dl/p005/rise-wake-post-005-05.jpg"
+      ],
+      "song": "Stop The Wedding!",
+      "artist": "Ashe",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f2/5b/f7/f25bf72b-3eaa-4f4e-76bd-00d5fd9ea2b9/mzaf_15368875546218592546.plus.aac.p.m4a",
+      "trackViewUrl": "https://music.apple.com/us/album/stop-the-wedding/6795697684?i=6795697687",
+      "source": "Octohog, 'Trending TikTok Sounds Today — With Brand Usage Rights', updated 28 November 2026 at 12:29 PM UTC: No. 18 on the list pulled from TikTok's own chart, 429.7K videos, marked Cleared. https://www.octohog.com/tools/trending-tiktok-sounds"
     }
   ]
 }

@@ -385,6 +385,49 @@
       "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a0/81/c7/a081c70e-57e4-0efb-888f-c2a5f08c6226/mzaf_5625972968256158173.plus.aac.p.m4a",
       "trackViewUrl": "https://music.apple.com/us/album/everything-on-fire/6834396198?i=6834396595",
       "source": "Octohog, 'Trending TikTok Sounds Today — With Brand Usage Rights', updated 28 November 2026 at 12:29 PM UTC: No. 21 on the list pulled from TikTok's own chart, 124.3K videos, marked Cleared. https://www.octohog.com/tools/trending-tiktok-sounds"
+    },
+    {
+      "day": 108,
+      "label": "Post 008",
+      "posted": false,
+      "title": "POV: your brain negotiating with your alarm",
+      "caption": "What's the lie your brain tells you every morning? 👇 #pov #wakeup #snooze #relatable #buildinpublic",
+      "kind": "video",
+      "thumb": "img/p008.jpg",
+      "video": "dl/rise-wake-post-008.mp4",
+      "file": "dl/rise-wake-post-008.mp4",
+      "song": "original sound",
+      "artist": "aetherial.luminaire"
+    },
+    {
+      "day": 109,
+      "label": "Post 009",
+      "posted": false,
+      "title": "Which kind of late sleeper are you?",
+      "caption": "Comment your number. I'm all 4 😭 #nightowl #sleep #relatable #wakeup #buildinpublic",
+      "kind": "slides",
+      "thumb": "img/p009.jpg",
+      "slides": [
+        "v/p009/01.jpg",
+        "v/p009/02.jpg",
+        "v/p009/03.jpg",
+        "v/p009/04.jpg",
+        "v/p009/05.jpg",
+        "v/p009/06.jpg"
+      ],
+      "files": [
+        "dl/p009/rise-wake-post-009-01.jpg",
+        "dl/p009/rise-wake-post-009-02.jpg",
+        "dl/p009/rise-wake-post-009-03.jpg",
+        "dl/p009/rise-wake-post-009-04.jpg",
+        "dl/p009/rise-wake-post-009-05.jpg",
+        "dl/p009/rise-wake-post-009-06.jpg"
+      ],
+      "song": "Vibin",
+      "artist": "Wxoda",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/ed/38/68ed38ff-5dc8-a84b-5b8f-1926a0761c4a/mzaf_11864859996603078329.plus.aac.p.m4a",
+      "trackViewUrl": "https://music.apple.com/us/album/vibin/6815791639?i=6815791640",
+      "source": "Octohog, 'Trending TikTok Sounds Today — With Brand Usage Rights', updated 28 November 2026 at 12:29 PM UTC: No. 12 on the list pulled from TikTok's own chart, 117.1K videos, marked Cleared. https://www.octohog.com/tools/trending-tiktok-sounds"
     }
   ]
 }

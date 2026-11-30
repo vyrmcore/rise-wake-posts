@@ -49,7 +49,7 @@
     },
     {
       "day": 3,
-      "posted": false,
+      "posted": true,
       "kind": "slides",
       "thumb": "img/d3.jpg",
       "slides": [
